@@ -21,6 +21,8 @@ BAZEL_GOOS_CONSTRAINTS = {
     "darwin": "@platforms//os:osx",
     "freebsd": "@platforms//os:freebsd",
     "ios": "@platforms//os:ios",
+    # TODO: Differentiate between Solaris and Illumos. Needs Golang Illumos identifier?
+    "solaris": "@platforms//os:illumos",
     "linux": "@platforms//os:linux",
     "windows": "@platforms//os:windows",
 }
@@ -88,6 +90,7 @@ GOOS_GOARCH = (
 RACE_GOOS_GOARCH = {
     ("darwin", "amd64"): None,
     ("freebsd", "amd64"): None,
+    ("illumos", "amd64"): None,
     ("linux", "amd64"): None,
     ("windows", "amd64"): None,
 }
