@@ -44,13 +44,12 @@ def go_rules_dependencies(is_rules_go = False):
     _maybe(
         http_archive,
         name = "platforms",
-        strip_prefix = "platforms-0.0.1",
-        # 0.0.1, latest as of 2020-12-01
+        strip_prefix = "platforms-007aab5aaf8141178ccb70f87050e25888d91d20",
+        # This is a forked platforms repo which has 'illumos' as 'os' defined.
         urls = [
-            "https://mirror.bazel.build/github.com/bazelbuild/platforms/archive/0.0.1.zip",
-            "https://github.com/bazelbuild/platforms/archive/0.0.1.zip",
+            "https://github.com/siepkes/platforms/archive/007aab5aaf8141178ccb70f87050e25888d91d20.zip",
         ],
-        sha256 = "2bf34f026351d4b4b46b17956aa5b977cc1279d5679385f6885bf574dec5570c",
+        sha256 = "e1b9bdfe5916fe9773b901978d9c262edfe056434bb46b70b2e503eec2e0d498",
     )
 
     # Needed by rules_go implementation and tests.

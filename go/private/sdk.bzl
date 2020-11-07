@@ -234,6 +234,14 @@ def _detect_host_platform(ctx):
         goos, goarch = "windows", "amd64"
     elif ctx.os.name == "freebsd":
         goos, goarch = "freebsd", "amd64"
+    elif ctx.os.name == "solaris" or ctx.os.name == "sunos":
+        res = ctx.execute(["uname", "-o"])
+        if res.return_code == 0:
+            uname = res.stdout.strip()
+            if uname == "illumos":
+                goos, goarch = "illumos", "amd64"
+            else:
+                goos, goarch = "solaris", "amd64"
     else:
         fail("Unsupported operating system: " + ctx.os.name)
 
